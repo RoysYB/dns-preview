@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS Preview</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>DNS Preview</h1>
+  <p class="lead">Browse a website on a <strong>new server IP</strong> before you switch DNS.
+     Same idea as editing <code>/etc/hosts</code>, without touching your machine.</p>
+
+  <form id="form" autocomplete="off">
+    <label>Domain
+      <input id="domain" required placeholder="shop.example.com">
+    </label>
+    <label>Destination server IP
+      <input id="ip" required placeholder="203.0.113.10">
+    </label>
+    <label>Additional hostnames <small>(optional, comma separated; e.g. the www version, so redirects stay in the preview)</small>
+      <input id="extra" placeholder="www.example.com, food.example.com">
+    </label>
+    <div class="row">
+      <label>Scheme
+        <select id="scheme"><option>https</option><option>http</option></select>
+      </label>
+      <label>Port <small>(blank = default)</small>
+        <input id="port" type="number" min="1" max="65535" placeholder="443">
+      </label>
+    </div>
+    <label class="check">
+      <input id="verify" type="checkbox" checked>
+      Verify TLS certificate
+      <small>(turn off if the new server has no valid certificate yet)</small>
+    </label>
+    <label id="tokenRow" hidden>Access token
+      <input id="token" type="password">
+    </label>
+    <button id="go" type="submit">Start preview</button>
+  </form>
+
+  <section id="result" hidden>
+    <h2>Checks</h2>
+    <ol id="steps"></ol>
+    <div id="success" hidden>
+      <h2>Your preview</h2>
+      <ul id="links"></ul>
+      <p><button id="stop" type="button">Stop preview</button>
+         <small id="ttl"></small></p>
+      <h3>What this is equivalent to</h3>
+      <p>hosts file entry:</p><pre id="hosts"></pre>
+      <p>curl:</p><pre id="curl"></pre>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
